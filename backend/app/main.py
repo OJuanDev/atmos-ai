@@ -1,15 +1,26 @@
+from fastapi import FastAPI
+
+from app.api.v1.router import api_router
 from app.core.config import settings
 
+app = FastAPI(
+    title=settings.app_name,
+    version=settings.app_version,
+    description="Intelligent weather platform powered by AI",
+    debug=settings.debug,
+)
 
-def main() -> None:
-    print(f"Starting {settings.app_name}")
-    print(f"Version: {settings.app_version}")
-    print(f"Environment: {settings.environment}")
-    print(f"Debug mode: {settings.debug}")
-    print(f"Weather API URL: {settings.weather_api_url}")
-    print(f"Request TimeOut: {settings.request_timeout}")
-    print(f"Default city: {settings.default_city}")
+app.include_router(api_router, prefix="/api/v1")
 
 
-if __name__ == "__main__":
-    main()
+@app.get("/")
+def root() -> dict[str, str]:
+    return {"message": "Welcome to Atmos AI!"}
+
+
+@app.get("/health", tags=["Health"])
+def health_check() -> dict[str, str]:
+    return {
+        "status": "ok",
+        "service": settings.app_name,
+    }
