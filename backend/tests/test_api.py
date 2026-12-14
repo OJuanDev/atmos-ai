@@ -1,7 +1,16 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import app
+from app.core.config import Settings
+from app.main import create_app
+
+app = create_app(
+    Settings(
+        app_name="Atmos AI",
+        app_version="0.1.0",
+        _env_file=None,
+    )
+)
 
 client = TestClient(app)
 
@@ -23,12 +32,15 @@ def test_health_check() -> None:
     assert response.json()["service"] == "Atmos AI"
 
 
-def application_info() -> None:
+def test_application_info() -> None:
     response = client.get("/api/v1/info")
 
     assert response.status_code == 200
-    assert response.json()["name"] == "Atmos AI"
-    assert response.json()["version"] == "0.1.0"
+
+    assert response.json() == {
+        "name": "Atmos AI",
+        "version": "0.1.0",
+    }
 
 
 def test_weather_default_days() -> None:

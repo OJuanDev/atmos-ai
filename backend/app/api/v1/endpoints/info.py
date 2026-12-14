@@ -1,15 +1,16 @@
 from fastapi import APIRouter
 
-from app.core.config import settings
+from app.api.dependencies import SettingsDep
 
 router = APIRouter(tags=["Information"])
 
 
-@router.get("/info")
-def get_info() -> dict[str, str | bool]:
+@router.get(
+    "/info",
+    summary="Get application information",
+)
+def get_info(settings: SettingsDep) -> dict[str, str]:
     return {
         "name": settings.app_name,
         "version": settings.app_version,
-        "environment": settings.environment,
-        "debug": settings.debug,
     }

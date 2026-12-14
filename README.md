@@ -14,6 +14,8 @@ and AI agents to provide personalized weather insights.
 - Python 3.12
 - FastAPI
 - Uvicorn
+- Pydantic
+- Pydantic Settings
 - HTTPX
 - Ruff
 - Pytest
@@ -85,3 +87,23 @@ will be available at:
 
 The weather endpoint currently validates request
 parameters but does not retrieve live weather data.
+
+## Environment Configuration
+
+Copy the example environment file:
+
+    cd backend
+    cp .env.example .env
+
+The application uses Pydantic Settings to load
+and validate environment variables.
+
+Supported environments:
+
+- development
+- staging
+- production
+
+Debug mode must be disabled in production.
+
+Never commit real API keys or credentials.
